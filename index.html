@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nafs loyihasi</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root{
+    --bg:#FBF6EC; --card:#FFFFFF; --ink:#2B2A28; --muted:#8A8378; --line:#EDE4D3;
+    --em:#1F6F5C; --em2:#E4F1EC; --rose:#B85C74; --rose2:#F8E8EC; --sand:#F3E7CF; --peach:#FBE5D6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:normal;margin:0}
+  #app{max-width:560px;margin:0 auto;padding:16px 16px 96px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin:4px 0 16px}
+  .top h1{font-size:22px;color:var(--em)}
+  .pill{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--em2);color:var(--em);white-space:nowrap}
+  .pill.rose{background:var(--rose2);color:var(--rose)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+  .card.em{background:var(--em2);border-color:#cfe5dc}
+  .card.peach{background:var(--peach);border-color:#f3d5c1}
+  .card.sand{background:var(--sand);border-color:#e9d8b6}
+  .card.rose{background:var(--rose2);border-color:#efd3da}
+  .hero{text-align:center;padding:22px 16px}
+  .hero .big{font-family:Georgia,serif;font-size:46px;color:var(--em);line-height:1.1}
+  .hero .sub{color:var(--muted);font-size:14px}
+  .bar{height:10px;background:#efe6d4;border-radius:99px;overflow:hidden;margin:14px 0 6px}
+  .bar>i{display:block;height:100%;background:var(--em);border-radius:99px}
+  .stats{display:flex;gap:10px}
+  .stats>div{flex:1;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px}
+  .stats b{display:block;font-size:22px;font-family:Georgia,serif;color:var(--rose);font-weight:normal}
+  .stats span{font-size:12px;color:var(--muted)}
+  .label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .title{font-family:Georgia,serif;font-size:19px;margin-bottom:6px}
+  .body{white-space:pre-wrap;word-wrap:break-word}
+  .muted{color:var(--muted);font-size:14px}
+  .reply{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--rose2);font-size:14px}
+  .reply b{color:var(--rose);font-weight:600}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:12px 18px;font-size:15px;cursor:pointer;background:var(--em);color:#fff;font-weight:600}
+  .btn.full{width:100%;display:block;text-align:center}
+  .btn.ghost{background:transparent;color:var(--em);border:1px solid #cfe5dc}
+  .btn.rose{background:var(--rose)}
+  .btn.sm{padding:8px 12px;font-size:13px}
+  .btn:disabled{opacity:.5}
+  .row{display:flex;gap:8px;align-items:center}
+  .row.wrap{flex-wrap:wrap}
+  .sp{flex:1}
+  input,textarea,select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);margin:4px 0 10px}
+  textarea{min-height:84px;resize:vertical}
+  label.f{font-size:14px;color:var(--muted)}
+  .day{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .day:last-child{border-bottom:0}
+  .num{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:16px;background:var(--sand);flex:none}
+  .num.done{background:var(--em);color:#fff}
+  .num.today{background:var(--rose);color:#fff}
+  .num.lock{background:#f1ece2;color:#c2b9a8}
+  .rate{display:flex;gap:8px;margin:6px 0 12px}
+  .rate button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;font-size:16px;cursor:pointer}
+  .rate button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+  .rank{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .rank:last-child{border-bottom:0}
+  .rank .pos{width:30px;text-align:center;font-family:Georgia,serif;font-size:20px;color:var(--muted)}
+  .rank.me{background:var(--em2);margin:0 -16px;padding:11px 16px}
+  .nav{position:fixed;left:0;right:0;bottom:0;background:#fffdf8;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .nav>div{display:flex;max-width:560px;width:100%}
+  .nav button{flex:1;background:none;border:0;padding:8px 2px;font-size:12px;color:var(--muted);cursor:pointer;border-radius:12px}
+  .nav button.on{color:var(--em);background:var(--em2);font-weight:600}
+  .nav .ic{display:block;font-size:19px;line-height:1.2}
+  .center{text-align:center}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;max-width:90%;text-align:center}
+  .demo{background:var(--peach);color:#8a4b2a;font-size:13px;padding:8px 12px;border-radius:12px;margin-bottom:12px}
+  .demo button{background:none;border:0;color:var(--rose);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+  .tag{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--sand);color:#7a6440}
+  .tag.ok{background:var(--em2);color:var(--em)}
+  .tag.wait{background:var(--rose2);color:var(--rose)}
+  .q{font-weight:600;font-size:15px;margin-top:4px}
+  .ans{white-space:pre-wrap;margin:2px 0 10px;color:#4a463f}
+  .lnk{color:var(--em);text-decoration:underline;cursor:pointer;word-break:break-all}
+  .spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--em);border-radius:50%;animation:s 1s linear infinite;margin:80px auto}
+  @keyframes s{to{transform:rotate(360deg)}}
+  hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+</style>
+</head>
+<body>
+<div id="app"><div class="spin"></div></div>
+<div id="toast"></div>
+<script>
+/* =========================================================
+   SOZLASH: bu faylni o'zgartirish shart emas.
+   Supabase manzili va kaliti bot tugmasidagi havoladan olinadi:
+   https://...github.io/nafs/?ref=LOYIHA_ID&key=PUBLISHABLE_KEY
+   (Xohlasangiz, ularni pastdagi qatorlarga ham yozsa bo'ladi.)
+   Hech biri bo'lmasa, ilova NAMUNA rejimida ochiladi.
+   ========================================================= */
+const CONFIG = {
+  SUPABASE_URL: "",
+  SUPABASE_KEY: ""
+};
+
+const QP = new URLSearchParams(location.search);
+const SB_URL = CONFIG.SUPABASE_URL || (QP.get("ref") ? "https://" + QP.get("ref").trim() + ".supabase.co" : "");
+const SB_KEY = CONFIG.SUPABASE_KEY || (QP.get("key") || "").trim();
+const DEMO = !SB_URL || !SB_KEY;
+const tg = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) ? window.Telegram.WebApp : null;
+const PTS = { task: 10, muh: 5, lesson: 5 };
+
+const ERR = {
+  NO_INIT_DATA: "Ilovani Telegram bot orqali oching.",
+  BAD_INIT_DATA: "Telegram ma'lumoti tasdiqlanmadi. Ilovani yopib, qayta oching.",
+  EXPIRED: "Sessiya eskirdi. Ilovani yopib, qayta oching.",
+  NO_TOKEN: "Bazaga bot tokeni kiritilmagan.",
+  NOT_MEMBER: "Avval ro'yxatdan o'ting.",
+  NOT_APPROVED: "Ustoz hali tasdiqlamagan.",
+  NOT_ADMIN: "Bu bo'lim faqat ustoz uchun.",
+  BAD_CODE: "Parol noto'g'ri.",
+  DAY_LOCKED: "Bu kun hali ochilmagan.",
+  NO_TASK: "Bu kunga vazifa kiritilmagan.",
+  NO_NAME: "Ismingizni yozing.",
+  NO_TITLE: "Sarlavha yozilmagan.",
+  BAD_DATA: "Ma'lumot noto'g'ri.",
+  ALREADY_SETUP: "Platforma allaqachon sozlangan.",
+  NETWORK: "Internetga ulanib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."
+};
+
+const S = { data: null, adm: null, mode: "student", tab: "home", atab: "students",
+            open: {}, sel: null, editTask: null, editLesson: null, rating: null, err: null, showCode: false };
+
+/* ---------------- Server bilan aloqa ---------------- */
+async function call(fn, params = {}, noInit) {
+  if (DEMO) { await new Promise(r => setTimeout(r, 120)); return Mock.run(fn, params); }
+  let res;
+  try {
+    res = await fetch(SB_URL.replace(/\/+$/, "") + "/rest/v1/rpc/" + fn, {
+      method: "POST",
+      headers: { "apikey": SB_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(noInit ? params : Object.assign({ init_data: tg ? tg.initData : "" }, params))
+    });
+  } catch (e) { throw new Error("NETWORK"); }
+  const txt = await res.text();
+  let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
+  if (!res.ok) throw new Error((j && j.message) || ("HTTP " + res.status));
+  return j;
+}
+function errText(e) { const m = (e && e.message) || String(e); return ERR[m] || ("Xatolik: " + m); }
+
+let busy = false;
+async function act(fn, params, after) {
+  if (busy) return; busy = true;
+  try {
+    const r = await call(fn, params);
+    if (fn.startsWith("admin_") && fn !== "admin_login") S.adm = r; else S.data = r;
+    if (after) after(r);
+    haptic("success");
+    render();
+  } catch (e) { toast(errText(e)); haptic("error"); }
+  finally { busy = false; }
+}
+
+async function load() {
+  try {
+    S.data = await call("get_state");
+    S.err = null;
+    if (!S.started) { S.started = true; if (isAdmin()) S.mode = "admin"; }
+    if (isAdmin() && S.mode === "admin") S.adm = await call("admin_state");
+  } catch (e) {
+    const code = e.message;
+    if (code === "NO_TOKEN" || code === "BAD_INIT_DATA") {
+      try { if (await call("needs_setup", {}, true)) { S.setup = true; S.err = null; render(); return; } } catch (e2) {}
+    }
+    if (code === "Invalid API key" || /JWT|apikey|api key/i.test(code)) S.err = "Supabase kaliti noto'g'ri. Bot tugmasidagi havolada key=... qismini tekshiring.";
+    else S.err = errText(e);
+  }
+  render();
+}
+
+/* ---------------- Yordamchilar ---------------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtDate = d => { if (!d) return ""; const [y, m, dd] = String(d).slice(0, 10).split("-"); return `${dd}.${m}.${y}`; };
+const isAdmin = () => S.data && S.data.me && S.data.me.role === "admin";
+function toast(t) { const el = $("#toast"); el.innerHTML = `<div class="toast">${esc(t)}</div>`; clearTimeout(toast.t); toast.t = setTimeout(() => el.innerHTML = "", 2600); }
+function haptic(k) { try { tg && tg.HapticFeedback.notificationOccurred(k); } catch (e) {} }
+function openLink(u) {
+  if (!u) return;
+  try {
+    if (tg && /^https?:\/\/t\.me\//i.test(u)) return tg.openTelegramLink(u);
+    if (tg) return tg.openLink(u);
+  } catch (e) {}
+  window.open(u, "_blank");
+}
+function linkBtn(u, text) { return u ? `<button class="btn ghost sm" data-a="link" data-url="${esc(u)}">${text || "Ochish"} ↗</button>` : ""; }
+function replyBox(r) { return r ? `<div class="reply"><b>Ustoz javobi:</b> <span class="body">${esc(r)}</span></div>` : ""; }
+
+/* ---------------- Ekranlar ---------------- */
+function render() {
+  const app = $("#app");
+  let h = "";
+  if (DEMO) h += `<div class="demo">Namuna rejimi — maʼlumotlar faqat shu qurilmada saqlanadi.
+     <button data-a="demo-who">${Mock.who === "admin" ? "Toliba koʻrinishiga oʻtish" : "Ustoz koʻrinishiga oʻtish"}</button> ·
+     <button data-a="demo-reset">Tozalash</button></div>`;
+
+  if (!DEMO && !tg) { app.innerHTML = `<div class="card center" style="margin-top:60px"><h2>Nafs loyihasi</h2><p class="muted">Bu ilovani Telegram bot orqali oching.</p></div>`; return; }
+  if (S.setup) { app.innerHTML = h + viewSetup(); return; }
+  if (S.err) { app.innerHTML = h + `<div class="card center"><p>${esc(S.err)}</p><button class="btn" data-a="reload">Qayta urinish</button></div>`; return; }
+  if (!S.data) { app.innerHTML = h + `<div class="spin"></div>`; return; }
+
+  const d = S.data, me = d.me;
+  if (!me) h += viewRegister();
+  else if (me.status === "pending") h += viewPending();
+  else if (me.status === "removed") h += `<div class="card center"><h2>Assalomu alaykum</h2><p class="muted">Siz bu loyiha ro'yxatida emassiz. Savollar bo'lsa, ustozga yozing.</p></div>`;
+  else if (S.mode === "admin" && isAdmin()) h += viewAdmin();
+  else h += viewStudent();
+
+  app.innerHTML = h;
+  if (S.mode === "admin" && isAdmin() && !S.adm) call("admin_state").then(r => { S.adm = r; render(); }).catch(e => toast(errText(e)));
+}
+
+function viewSetup() {
+  return `<div class="top"><h1>Platformani sozlash</h1></div>
+  <div class="card em center hero"><div class="serif" style="font-size:22px">Bismillah!</div>
+    <p class="muted" style="margin:8px 0 0">Bu oyna faqat bir marta, birinchi ochilganda chiqadi. Siz ustoz sifatida ro'yxatdan o'tasiz.</p></div>
+  <div class="card"><label class="f">BotFather bergan token</label>
+    <input id="su-token" autocomplete="off" placeholder="7123456789:AAH...">
+    <label class="f">Ustoz paroli (o'zingiz o'ylab toping)</label>
+    <input id="su-code" autocomplete="off" placeholder="Masalan: nafs2026">
+    <p class="muted" style="margin:0 0 12px">Parolni yozib qo'ying: boshqa telefondan ustoz bo'lib kirish uchun kerak bo'ladi.</p>
+    <button class="btn full" data-a="setup">Saqlash va kirish</button></div>`;
+}
+
+function viewRegister() {
+  const u = S.data.tg_user || {};
+  const nm = [u.first_name, u.last_name].filter(Boolean).join(" ");
+  return `<div class="top"><h1>${esc(S.data.settings.title)}</h1></div>
+  <div class="card em center hero"><div class="serif" style="font-size:24px">Xush kelibsiz!</div>
+    <p class="muted" style="margin:8px 0 0">Loyihaga qo'shilish uchun ismingizni yozing. Ustoz tasdiqlagach, vazifalar ochiladi.</p></div>
+  <div class="card"><label class="f">Ismingiz</label>
+    <input id="reg-name" value="${esc(nm)}" maxlength="80" placeholder="Ism va familiya">
+    <button class="btn full" data-a="register">Ro'yxatdan o'tish</button></div>
+  <div class="center" style="margin-top:20px">${S.showCode ? `
+    <div class="card"><label class="f">Ustoz paroli</label><input id="adm-code" type="password">
+    <button class="btn rose full" data-a="admin-login">Kirish</button></div>` :
+    `<button class="btn ghost sm" data-a="show-code">Ustoz kirishi</button>`}</div>`;
+}
+
+function viewPending() {
+  return `<div class="top"><h1>${esc(S.data.settings.title)}</h1></div>
+  <div class="card peach center hero"><div class="serif" style="font-size:22px">So'rovingiz yuborildi</div>
+    <p class="muted" style="margin:8px 0 14px">${esc(S.data.me.full_name)}, ustoz tasdiqlashi bilan loyiha ochiladi.</p>
+    <button class="btn" data-a="reload">Tekshirish</button></div>
+  <div class="center" style="margin-top:20px">${S.showCode ? `
+    <div class="card"><label class="f">Ustoz paroli</label><input id="adm-code" type="password">
+    <button class="btn rose full" data-a="admin-login">Kirish</button></div>` :
+    `<button class="btn ghost sm" data-a="show-code">Ustoz kirishi</button>`}</div>`;
+}
+
+/* ---------- Toliba ---------- */
+function viewStudent() {
+  const d = S.data, st = d.settings;
+  const dayPill = d.raw_day < 1 ? `Boshlanishi: ${fmtDate(st.start_date)}` : d.raw_day > st.days_total ? "Yakunlandi" : `${d.current_day}-kun / ${st.days_total}`;
+  let h = `<div class="top"><h1>${esc(st.title)}</h1><span class="pill">${dayPill}</span></div>`;
+  h += ({ home: sHome, tasks: sTasks, muh: sMuh, lessons: sLessons, board: sBoard })[S.tab]();
+  const tabs = [["home", "◐", "Bugun"], ["tasks", "✓", "Vazifalar"], ["muh", "✎", "Muhosaba"], ["lessons", "▶", "Darslar"], ["board", "★", "Reyting"]];
+  h += `<nav class="nav"><div>${tabs.map(t => `<button class="${S.tab === t[0] ? "on" : ""}" data-a="tab" data-t="${t[0]}"><span class="ic">${t[1]}</span>${t[2]}</button>`).join("")}</div></nav>`;
+  if (isAdmin()) h = `<div class="row" style="justify-content:flex-end;margin-bottom:6px"><button class="btn ghost sm" data-a="mode" data-m="admin">Ustoz paneli</button></div>` + h;
+  return h;
+}
+
+function myPoints() {
+  const d = S.data;
+  return d.completions.length * PTS.task + d.muhosaba.length * PTS.muh + d.views.length * PTS.lesson;
+}
+
+function sHome() {
+  const d = S.data, st = d.settings, cd = d.current_day;
+  const done = d.completions.length, pct = Math.round(done / st.days_total * 100);
+  let h = "";
+  if (d.raw_day < 1) {
+    return h + `<div class="card em hero"><div class="sub">Loyiha boshlanishiga</div><div class="big">${1 - d.raw_day}</div><div class="sub">kun qoldi · ${fmtDate(st.start_date)}</div></div>
+      <div class="card"><p class="muted" style="margin:0">Shu orada «Darslar» bo'limidagi materiallar bilan tanishib chiqing.</p></div>`;
+  }
+  h += `<div class="card em hero"><div class="sub">${d.raw_day > st.days_total ? "Loyiha yakunlandi" : "Bugun"}</div>
+        <div class="big">${cd}-kun</div><div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="sub">${done} / ${st.days_total} kun vazifasi bajarildi</div></div>`;
+  h += `<div class="stats" style="margin-bottom:12px"><div><b>${myPoints()}</b><span>ball</span></div>
+        <div><b>${streak()}</b><span>kun ketma-ket</span></div><div><b>${d.muhosaba.length}</b><span>muhosaba</span></div></div>`;
+  const t = d.tasks.find(x => x.day === cd), c = d.completions.find(x => x.day === cd);
+  if (t) {
+    h += `<div class="card ${c ? "" : "peach"}"><div class="label">Bugungi vazifa</div><div class="title">${esc(t.title)}</div>
+      <div class="body">${esc(t.body)}</div>${t.link ? `<div style="margin-top:10px">${linkBtn(t.link)}</div>` : ""}<hr>
+      ${c ? `<div class="row"><span class="tag ok">✓ Bajarildi</span></div>${c.note ? `<div class="ans" style="margin-top:8px">${esc(c.note)}</div>` : ""}${replyBox(c.reply)}`
+          : taskForm(cd)}</div>`;
+  } else if (d.raw_day <= st.days_total) {
+    h += `<div class="card"><div class="label">Bugungi vazifa</div><p class="muted" style="margin:0">Ustoz bugungi vazifani hali kiritmadi.</p></div>`;
+  }
+  const m = d.muhosaba.find(x => x.day === cd);
+  if (d.raw_day <= st.days_total) h += `<div class="card ${m ? "em" : "rose"}"><div class="row"><div class="sp"><div class="label">Kechki muhosaba</div>
+      <div>${m ? "Bugungi muhosaba yozildi ✓" : "Bugungi muhosabani yozishni unutmang"}</div></div>
+      <button class="btn sm ${m ? "ghost" : "rose"}" data-a="tab" data-t="muh">${m ? "Ko'rish" : "Yozish"}</button></div>${m ? replyBox(m.reply) : ""}</div>`;
+  return h;
+}
+
+function streak() {
+  const d = S.data, set = new Set(d.completions.map(c => c.day));
+  let n = 0, day = d.current_day;
+  if (!set.has(day)) day--;
+  while (day >= 1 && set.has(day)) { n++; day--; }
+  return n;
+}
+
+function taskForm(day) {
+  return `<label class="f">Izoh (ixtiyoriy): qanday o'tdi, nimani sezdingiz?</label>
+    <textarea id="note-${day}" placeholder="Qisqacha yozing..."></textarea>
+    <button class="btn full" data-a="complete" data-day="${day}">Bajardim</button>`;
+}
+
+function sTasks() {
+  const d = S.data, st = d.settings;
+  if (d.raw_day < 1) return `<div class="card center muted">Vazifalar ${fmtDate(st.start_date)} dan ochiladi.</div>`;
+  let h = `<div class="card">`;
+  for (let day = d.current_day; day >= 1; day--) {
+    const t = d.tasks.find(x => x.day === day), c = d.completions.find(x => x.day === day);
+    const cls = c ? "done" : day === d.current_day ? "today" : "";
+    h += `<div class="day" data-a="toggle" data-k="t${day}"><div class="num ${cls}">${day}</div>
+      <div class="sp"><div>${t ? esc(t.title) : '<span class="muted">Vazifa kiritilmagan</span>'}</div>
+      <div class="muted">${c ? "Bajarildi" : day === d.current_day ? "Bugun" : "Bajarilmagan"}${c && c.reply ? " · ustoz javob yozgan" : ""}</div></div>
+      <span class="muted">${S.open["t" + day] ? "▴" : "▾"}</span></div>`;
+    if (S.open["t" + day] && t) {
+      h += `<div style="padding:4px 0 14px 50px"><div class="body">${esc(t.body)}</div>${t.link ? `<div style="margin-top:8px">${linkBtn(t.link)}</div>` : ""}
+        <div style="margin-top:10px">${c ? `${c.note ? `<div class="ans">${esc(c.note)}</div>` : ""}${replyBox(c.reply)}` : taskForm(day)}</div></div>`;
+    }
+  }
+  const left = st.days_total - d.current_day;
+  if (left > 0) h += `<div class="day" style="cursor:default"><div class="num lock">🔒</div><div class="muted">Yana ${left} kun vazifasi navbatda</div></div>`;
+  return h + `</div>`;
+}
+
+function sMuh() {
+  const d = S.data, st = d.settings, qs = st.questions || [];
+  if (d.raw_day < 1) return `<div class="card center muted">Muhosaba loyiha boshlangach ochiladi.</div>`;
+  const day = S.muhDay || d.current_day;
+  const m = d.muhosaba.find(x => x.day === day);
+  if (S.rating == null && m) S.rating = m.rating;
+  let h = `<div class="card sand"><div class="row"><div class="sp"><div class="label">Muhosaba</div><div class="title" style="margin:0">${day}-kun</div></div>
+    ${day !== d.current_day ? `<button class="btn ghost sm" data-a="muh-day" data-day="${d.current_day}">Bugunga qaytish</button>` : ""}</div>
+    <p class="muted" style="margin:6px 0 0">Yozganlaringizni faqat siz va ustoz ko'radi.</p></div><div class="card">`;
+  qs.forEach((q, i) => {
+    h += `<div class="q">${i + 1}. ${esc(q)}</div><textarea id="mq-${i}">${esc(m && m.answers[i] || "")}</textarea>`;
+  });
+  h += `<div class="q">Bugun nafsimga qanchalik qarshi tura oldim?</div><div class="rate">${[1, 2, 3, 4, 5].map(n => `<button class="${S.rating === n ? "on" : ""}" data-a="rate" data-n="${n}">${n}</button>`).join("")}</div>
+    <button class="btn full" data-a="save-muh" data-day="${day}">${m ? "Yangilash" : "Saqlash"}</button>${m ? replyBox(m.reply) : ""}</div>`;
+  const past = d.muhosaba.filter(x => x.day !== day).sort((a, b) => b.day - a.day);
+  if (past.length) {
+    h += `<div class="label" style="margin:18px 4px 8px">Oldingi kunlar</div><div class="card">`;
+    past.forEach(x => {
+      h += `<div class="day" data-a="toggle" data-k="m${x.day}"><div class="num done">${x.day}</div><div class="sp">${x.day}-kun muhosabasi
+        <div class="muted">${x.rating ? "Baho: " + x.rating + "/5" : ""}${x.reply ? " · ustoz javob yozgan" : ""}</div></div><span class="muted">${S.open["m" + x.day] ? "▴" : "▾"}</span></div>`;
+      if (S.open["m" + x.day]) {
+        h += `<div style="padding:4px 0 14px 50px">${qs.map((q, i) => `<div class="q">${esc(q)}</div><div class="ans">${esc(x.answers[i] || "—")}</div>`).join("")}
+          ${replyBox(x.reply)}<button class="btn ghost sm" data-a="muh-day" data-day="${x.day}">Tahrirlash</button></div>`;
+      }
+    });
+    h += `</div>`;
+  }
+  return h;
+}
+
+function sLessons() {
+  const d = S.data;
+  if (!d.lessons.length) return `<div class="card center muted">Hozircha darslar qo'shilmagan.</div>`;
+  const colors = ["em", "peach", "sand", "rose"];
+  return d.lessons.map((l, i) => {
+    const seen = d.views.includes(l.id);
+    return `<div class="card ${colors[i % 4]}"><div class="title">${esc(l.title)}</div>${l.body ? `<div class="body muted">${esc(l.body)}</div>` : ""}
+      <div class="row wrap" style="margin-top:12px">${linkBtn(l.link, "Darsni ochish")}<span class="sp"></span>
+      ${seen ? `<span class="tag ok">✓ Ko'rildi</span>` : `<button class="btn sm" data-a="seen" data-id="${l.id}">Ko'rdim</button>`}</div></div>`;
+  }).join("");
+}
+
+function sBoard() {
+  const b = S.data.board;
+  let h = `<div class="card"><div class="label">Reyting</div><p class="muted" style="margin:0 0 6px">Vazifa — ${PTS.task} ball, muhosaba — ${PTS.muh} ball, dars — ${PTS.lesson} ball</p>`;
+  b.forEach((r, i) => {
+    h += `<div class="rank ${r.is_me ? "me" : ""}"><div class="pos">${i + 1}</div><div class="sp">${esc(r.name)}${r.is_me ? " (siz)" : ""}
+      <div class="muted">${r.days_done} kun bajarilgan</div></div><div class="serif" style="font-size:20px;color:var(--rose)">${r.points}</div></div>`;
+  });
+  return h + `</div>`;
+}
+
+/* ---------- Ustoz ---------- */
+function viewAdmin() {
+  const a = S.adm;
+  let h = `<div class="row" style="justify-content:flex-end;margin-bottom:6px"><button class="btn ghost sm" data-a="mode" data-m="student">Toliba ko'rinishi</button></div>`;
+  if (!a) return h + `<div class="spin"></div>`;
+  const st = a.settings;
+  const dayPill = a.raw_day < 1 ? `Boshlanishi: ${fmtDate(st.start_date)}` : a.raw_day > st.days_total ? "Yakunlandi" : `${a.current_day}-kun / ${st.days_total}`;
+  h += `<div class="top"><h1>Ustoz paneli</h1><span class="pill rose">${dayPill}</span></div>`;
+  h += ({ students: aStudents, tasks: aTasks, lessons: aLessons, settings: aSettings })[S.atab]();
+  const tabs = [["students", "☺", "Tolibalar"], ["tasks", "✓", "Vazifalar"], ["lessons", "▶", "Darslar"], ["settings", "⚙", "Sozlamalar"]];
+  h += `<nav class="nav"><div>${tabs.map(t => `<button class="${S.atab === t[0] ? "on" : ""}" data-a="atab" data-t="${t[0]}"><span class="ic">${t[1]}</span>${t[2]}</button>`).join("")}</div></nav>`;
+  return h;
+}
+
+function stuStats(id) {
+  const a = S.adm;
+  const c = a.completions.filter(x => x.tg_id === id).length, m = a.muhosaba.filter(x => x.tg_id === id).length, v = a.views.filter(x => x.tg_id === id).length;
+  return { c, m, v, pts: c * PTS.task + m * PTS.muh + v * PTS.lesson };
+}
+
+function aStudents() {
+  const a = S.adm;
+  if (S.sel) return aStudentDetail(S.sel);
+  const studs = a.members.filter(m => m.role === "student");
+  const pend = studs.filter(m => m.status === "pending"), ok = studs.filter(m => m.status === "approved"), rem = studs.filter(m => m.status === "removed");
+  let h = "";
+  if (pend.length) {
+    h += `<div class="label" style="margin:0 4px 8px">Tasdiq kutayotganlar</div><div class="card peach">`;
+    pend.forEach(m => h += `<div class="rank"><div class="sp">${esc(m.full_name)}<div class="muted">${m.username ? "@" + esc(m.username) : ""}</div></div>
+      <button class="btn sm" data-a="member" data-id="${m.tg_id}" data-s="approved">Tasdiqlash</button>
+      <button class="btn ghost sm" data-a="member" data-id="${m.tg_id}" data-s="removed">Rad</button></div>`);
+    h += `</div>`;
+  }
+  const cd = Math.max(a.current_day, 0);
+  const todayDone = ok.filter(m => a.completions.some(c => c.tg_id === m.tg_id && c.day === cd)).length;
+  const todayMuh = ok.filter(m => a.muhosaba.some(c => c.tg_id === m.tg_id && c.day === cd)).length;
+  h += `<div class="stats" style="margin-bottom:12px"><div><b>${ok.length}</b><span>toliba</span></div>
+    <div><b>${todayDone}/${ok.length}</b><span>bugun vazifa</span></div><div><b>${todayMuh}/${ok.length}</b><span>bugun muhosaba</span></div></div>`;
+  h += `<div class="card"><div class="label">Tolibalar</div>`;
+  if (!ok.length) h += `<p class="muted">Hali tasdiqlangan toliba yo'q. Tolibalaringizga botni ochib, ro'yxatdan o'tishlarini ayting.</p>`;
+  ok.map(m => Object.assign({ who: m }, stuStats(m.tg_id))).sort((x, y) => y.pts - x.pts).forEach(r => {
+    const unread = a.completions.filter(x => x.tg_id === r.who.tg_id && x.note && !x.reply).length + a.muhosaba.filter(x => x.tg_id === r.who.tg_id && !x.reply).length;
+    h += `<div class="rank" data-a="sel" data-id="${r.who.tg_id}" style="cursor:pointer"><div class="sp">${esc(r.who.full_name)}
+      <div class="muted">${r.c} vazifa · ${r.m} muhosaba · ${r.v} dars</div></div>
+      ${unread ? `<span class="tag wait">${unread} javobsiz</span>` : ""}<div class="serif" style="font-size:20px;color:var(--rose);margin-left:8px">${r.pts}</div></div>`;
+  });
+  h += `</div>`;
+  if (rem.length) {
+    h += `<div class="card"><div class="label">Chiqarilganlar</div>`;
+    rem.forEach(m => h += `<div class="rank"><div class="sp muted">${esc(m.full_name)}</div><button class="btn ghost sm" data-a="member" data-id="${m.tg_id}" data-s="approved">Qaytarish</button></div>`);
+    h += `</div>`;
+  }
+  return h;
+}
+
+function aStudentDetail(id) {
+  const a = S.adm, m = a.members.find(x => x.tg_id === id);
+  if (!m) { S.sel = null; return aStudents(); }
+  const s = stuStats(id), qs = a.settings.questions || [];
+  let h = `<button class="btn ghost sm" data-a="sel" data-id="">← Orqaga</button>
+    <div class="card em" style="margin-top:10px"><div class="title">${esc(m.full_name)}</div><div class="muted">${m.username ? "@" + esc(m.username) + " · " : ""}${s.pts} ball</div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-a="member" data-id="${id}" data-s="removed">Loyihadan chiqarish</button></div></div>`;
+  const maxDay = Math.max(a.current_day, 0);
+  for (let day = maxDay; day >= 1; day--) {
+    const c = a.completions.find(x => x.tg_id === id && x.day === day), mu = a.muhosaba.find(x => x.tg_id === id && x.day === day);
+    const t = a.tasks.find(x => x.day === day);
+    h += `<div class="card"><div class="row"><div class="num ${c ? "done" : ""}">${day}</div><div class="sp"><b>${t ? esc(t.title) : "Vazifa yo'q"}</b>
+      <div class="muted">${c ? "Vazifa bajarilgan" : "Vazifa bajarilmagan"} · ${mu ? "muhosaba bor" + (mu.rating ? " (" + mu.rating + "/5)" : "") : "muhosaba yo'q"}</div></div></div>`;
+    if (c) {
+      h += `<hr><div class="label">Vazifa izohi</div><div class="ans">${esc(c.note || "—")}</div>
+        <textarea id="rt-${day}" placeholder="Javobingiz...">${esc(c.reply)}</textarea>
+        <button class="btn sm" data-a="reply" data-k="task" data-id="${id}" data-day="${day}">Javobni saqlash</button>`;
+    }
+    if (mu) {
+      h += `<hr><div class="label">Muhosaba</div>${qs.map((q, i) => `<div class="q">${esc(q)}</div><div class="ans">${esc(mu.answers[i] || "—")}</div>`).join("")}
+        <textarea id="rm-${day}" placeholder="Javobingiz...">${esc(mu.reply)}</textarea>
+        <button class="btn sm" data-a="reply" data-k="muhosaba" data-id="${id}" data-day="${day}">Javobni saqlash</button>`;
+    }
+    h += `</div>`;
+  }
+  return h;
+}
+
+function aTasks() {
+  const a = S.adm, st = a.settings;
+  if (S.editTask) {
+    const day = S.editTask, t = a.tasks.find(x => x.day === day) || { title: "", body: "", link: "" };
+    return `<button class="btn ghost sm" data-a="edit-task" data-day="">← Orqaga</button>
+      <div class="card" style="margin-top:10px"><div class="title">${day}-kun vazifasi</div>
+      <label class="f">Sarlavha</label><input id="tt" value="${esc(t.title)}" placeholder="Masalan: Nafsimni kuzataman">
+      <label class="f">Vazifa matni</label><textarea id="tb" style="min-height:180px" placeholder="Bugun nima qilish kerak...">${esc(t.body)}</textarea>
+      <label class="f">Havola (ixtiyoriy): audio, video yoki Telegram post</label><input id="tl" value="${esc(t.link)}" placeholder="https://t.me/...">
+      <button class="btn full" data-a="save-task" data-day="${day}">Saqlash</button>
+      ${t.title ? `<button class="btn ghost full" style="margin-top:8px" data-a="del-task" data-day="${day}">O'chirish</button>` : ""}</div>`;
+  }
+  const filled = a.tasks.length;
+  let h = `<div class="card sand"><div class="label">Vazifalar</div><div>${filled} / ${st.days_total} kun to'ldirilgan</div>
+    <p class="muted" style="margin:4px 0 0">Har bir kun vazifasi o'sha kuni tolibalarga ochiladi. Kunni bosib, vazifani yozing.</p></div><div class="card">`;
+  for (let day = 1; day <= st.days_total; day++) {
+    const t = a.tasks.find(x => x.day === day);
+    const done = a.completions.filter(x => x.day === day).length;
+    h += `<div class="day" data-a="edit-task" data-day="${day}"><div class="num ${day === a.current_day ? "today" : t ? "done" : ""}">${day}</div>
+      <div class="sp">${t ? esc(t.title) : '<span class="muted">Bo\'sh — vazifa yozish</span>'}${t && day <= a.current_day ? `<div class="muted">${done} kishi bajardi</div>` : ""}</div><span class="muted">✎</span></div>`;
+  }
+  return h + `</div>`;
+}
+
+function aLessons() {
+  const a = S.adm;
+  if (S.editLesson) {
+    const l = S.editLesson === "new" ? { id: "", title: "", body: "", link: "", sort: a.lessons.length + 1 } : a.lessons.find(x => x.id === S.editLesson);
+    if (!l) { S.editLesson = null; return aLessons(); }
+    return `<button class="btn ghost sm" data-a="edit-lesson" data-id="">← Orqaga</button>
+      <div class="card" style="margin-top:10px"><div class="title">${l.id ? "Darsni tahrirlash" : "Yangi dars"}</div>
+      <label class="f">Dars nomi</label><input id="lt" value="${esc(l.title)}">
+      <label class="f">Qisqa izoh</label><textarea id="lb">${esc(l.body)}</textarea>
+      <label class="f">Havola: Telegram post, YouTube, audio</label><input id="ll" value="${esc(l.link)}" placeholder="https://t.me/...">
+      <label class="f">Tartib raqami</label><input id="ls" type="number" value="${esc(l.sort)}">
+      <button class="btn full" data-a="save-lesson" data-id="${l.id}">Saqlash</button>
+      ${l.id ? `<button class="btn ghost full" style="margin-top:8px" data-a="del-lesson" data-id="${l.id}">O'chirish</button>` : ""}</div>`;
+  }
+  const okIds = a.members.filter(m => m.role === "student" && m.status === "approved").length;
+  let h = `<button class="btn full" data-a="edit-lesson" data-id="new" style="margin-bottom:12px">+ Yangi dars qo'shish</button>`;
+  if (!a.lessons.length) h += `<div class="card center muted">Hali dars qo'shilmagan.</div>`;
+  a.lessons.forEach(l => {
+    const seen = a.views.filter(v => v.lesson_id === l.id).length;
+    h += `<div class="card" data-a="edit-lesson" data-id="${l.id}" style="cursor:pointer"><div class="row"><div class="sp"><div class="title" style="margin:0">${esc(l.title)}</div>
+      <div class="muted">${seen}/${okIds} kishi ko'rdi</div></div><span class="muted">✎</span></div></div>`;
+  });
+  return h;
+}
+
+function aSettings() {
+  const st = S.adm.settings;
+  return `<div class="card"><div class="title">Loyiha sozlamalari</div>
+    <label class="f">Loyiha nomi</label><input id="st-title" value="${esc(st.title)}">
+    <label class="f">Boshlanish sanasi (1-kun)</label><input id="st-start" type="date" value="${esc(String(st.start_date).slice(0, 10))}">
+    <label class="f">Necha kun davom etadi</label><input id="st-days" type="number" min="1" max="365" value="${esc(st.days_total)}">
+    <label class="f">Muhosaba savollari (har biri yangi qatorda)</label>
+    <textarea id="st-q" style="min-height:150px">${esc((st.questions || []).join("\n"))}</textarea>
+    <button class="btn full" data-a="save-settings">Saqlash</button></div>
+    <div class="card sand"><div class="label">Ball tizimi</div><div class="muted">Bajarilgan vazifa — ${PTS.task}, muhosaba — ${PTS.muh}, ko'rilgan dars — ${PTS.lesson} ball.</div></div>`;
+}
+
+/* ---------------- Tugmalar ---------------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-a]"); if (!el) return;
+  const a = el.dataset.a, ds = el.dataset, val = id => { const x = document.getElementById(id); return x ? x.value : ""; };
+  const top = () => window.scrollTo(0, 0);
+  switch (a) {
+    case "reload": S.data = null; render(); load(); break;
+    case "tab": S.tab = ds.t; S.muhDay = null; S.rating = null; render(); top(); break;
+    case "atab": S.atab = ds.t; S.sel = null; S.editTask = null; S.editLesson = null; render(); top(); break;
+    case "mode": S.mode = ds.m; render(); top(); break;
+    case "toggle": S.open[ds.k] = !S.open[ds.k]; render(); break;
+    case "link": openLink(ds.url); break;
+    case "show-code": S.showCode = true; render(); break;
+    case "register": act("register", { p_name: val("reg-name") }); break;
+    case "setup": {
+      if (!val("su-token").trim() || !val("su-code").trim()) { toast("Token va parolni yozing"); return; }
+      if (busy) return; busy = true;
+      call("setup", { p_token: val("su-token").trim(), p_code: val("su-code").trim() })
+        .then(r => { S.data = r; S.setup = false; S.mode = "admin"; S.adm = null; S.started = true; toast("Assalomu alaykum, ustoz!"); render(); })
+        .catch(e => toast(e.message === "BAD_INIT_DATA" ? "Token noto'g'ri. BotFather bergan tokenni to'liq nusxalang." : errText(e)))
+        .finally(() => { busy = false; });
+      break;
+    }
+    case "admin-login": act("admin_login", { p_code: val("adm-code") }, () => { S.mode = "admin"; S.adm = null; toast("Ustoz sifatida kirdingiz"); }); break;
+    case "complete": act("complete_task", { p_day: +ds.day, p_note: val("note-" + ds.day) }, () => toast("Barakalla! +" + PTS.task + " ball")); break;
+    case "rate": S.rating = +ds.n; document.querySelectorAll(".rate button").forEach(x => x.classList.toggle("on", +x.dataset.n === S.rating)); break;
+    case "muh-day": S.muhDay = +ds.day; S.rating = null; render(); top(); break;
+    case "save-muh": {
+      const qs = S.data.settings.questions || [];
+      const answers = qs.map((_, i) => val("mq-" + i).trim());
+      if (!answers.some(Boolean)) { toast("Hech bo'lmasa bitta savolga javob yozing"); return; }
+      act("save_muhosaba", { p_day: +ds.day, p_answers: answers, p_rating: S.rating }, () => toast("Muhosaba saqlandi"));
+      break;
+    }
+    case "seen": act("mark_lesson", { p_lesson: +ds.id }, () => toast("+" + PTS.lesson + " ball")); break;
+    case "sel": S.sel = ds.id ? +ds.id : null; render(); top(); break;
+    case "member": {
+      if (ds.s === "removed" && !confirm("Rostdan ham chiqarasizmi?")) return;
+      act("admin_member", { p_tg_id: +ds.id, p_status: ds.s }, () => { if (ds.s === "removed") S.sel = null; });
+      break;
+    }
+    case "reply": act("admin_reply", { p_kind: ds.k, p_tg_id: +ds.id, p_day: +ds.day, p_reply: val((ds.k === "task" ? "rt-" : "rm-") + ds.day) }, () => toast("Javob saqlandi")); break;
+    case "edit-task": S.editTask = ds.day ? +ds.day : null; render(); top(); break;
+    case "save-task": act("admin_save_task", { p_day: +ds.day, p_title: val("tt"), p_body: val("tb"), p_link: val("tl") }, () => { S.editTask = null; toast("Vazifa saqlandi"); }); break;
+    case "del-task": if (confirm("Vazifani o'chirasizmi?")) act("admin_delete_task", { p_day: +ds.day }, () => { S.editTask = null; }); break;
+    case "edit-lesson": S.editLesson = ds.id === "new" ? "new" : ds.id ? +ds.id : null; render(); top(); break;
+    case "save-lesson": act("admin_save_lesson", { p_id: ds.id ? +ds.id : null, p_title: val("lt"), p_body: val("lb"), p_link: val("ll"), p_sort: +val("ls") || 0 }, () => { S.editLesson = null; toast("Dars saqlandi"); }); break;
+    case "del-lesson": if (confirm("Darsni o'chirasizmi?")) act("admin_delete_lesson", { p_id: +ds.id }, () => { S.editLesson = null; }); break;
+    case "save-settings": {
+      const qs = val("st-q").split("\n").map(s => s.trim()).filter(Boolean);
+      act("admin_save_settings", { p_title: val("st-title"), p_start: val("st-start") || null, p_days: +val("st-days") || null, p_questions: qs },
+        r => { S.data.settings = r.settings; S.data.current_day = r.current_day; S.data.raw_day = r.raw_day; toast("Saqlandi"); call("get_state").then(x => { S.data = x; }); });
+      break;
+    }
+    case "demo-who": Mock.who = Mock.who === "admin" ? "student" : "admin"; S.mode = Mock.who; S.adm = null; S.sel = null; S.tab = "home"; S.atab = "students"; load(); break;
+    case "demo-reset": Mock.reset(); S.adm = null; load(); break;
+  }
+});
+
+/* ---------------- NAMUNA rejimi (Supabase ulanmaganda) ---------------- */
+const Mock = {
+  who: "student",
+  key: "nafs_demo_v1",
+  db: null,
+  today() { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); },
+  shift(days) { const d = new Date(this.today() + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); },
+  seed() {
+    const now = new Date().toISOString();
+    return {
+      settings: { title: "Nafs loyihasi", start_date: this.shift(-3), days_total: 30,
+        questions: ["Bugun nafsim meni nimaga undadi?", "Qaysi holatda unga qarshi tura oldim?", "Qaysi holatda yengildim va bunga nima sabab bo'ldi?", "Ertaga nimani boshqacha qilaman?"] },
+      members: [
+        { tg_id: 1, full_name: "Ustoz", username: "ustoz", role: "admin", status: "approved", created_at: now },
+        { tg_id: 2, full_name: "Siz (namuna toliba)", username: "", role: "student", status: "approved", created_at: now },
+        { tg_id: 3, full_name: "Madina", username: "madina", role: "student", status: "approved", created_at: now },
+        { tg_id: 4, full_name: "Zuhra", username: "", role: "student", status: "approved", created_at: now },
+        { tg_id: 5, full_name: "Robiya", username: "", role: "student", status: "approved", created_at: now },
+        { tg_id: 6, full_name: "Mohira", username: "mohira", role: "student", status: "pending", created_at: now }],
+      tasks: [{"day": 1, "title": "Nafsim bilan tanishuv", "body": "\"Albatta, nafs yomonlikka ko'p buyuruvchidir\" (Yusuf, 53).\n\nDushmanni yengish uchun avval uni tanish kerak. Bugun nafsingizni faqat kuzatasiz, kurashmaysiz.\n\nVazifa:\n1. Kun davomida 5 marta to'xtab, o'zingizdan so'rang: \"Hozir nafsim nima istayapti?\"\n2. Har safar javobni yozib boring: telefon, shirinlik, uxlash, gapirish, kimnidir tanqid qilish...\n3. Kechqurun ro'yxatga qarang: qaysi istak eng ko'p takrorlandi?\n\nIzohga shu eng ko'p takrorlangan istakni yozing.", "link": ""}, {"day": 2, "title": "Nafsimning bahonalari", "body": "Nafs hech qachon \"gunoh qil\" demaydi. U \"keyin qilasan\", \"bir martaga hech narsa qilmaydi\", \"sen charchading-ku\" deydi.\n\nVazifa:\n1. Bugun nafsingiz sizga aytgan 3 ta bahonani so'zma-so'z yozib oling.\n2. Har birining qarshisiga aql va Qur'on nomidan javob yozing.\n   Masalan: \"Keyin o'qiyman\" → \"Keyin bo'lishiga kafolatim yo'q.\"\n3. Ertaga shu bahona yana kelsa, tayyor javobingizni ichingizda ayting.\n\nKo'rasiz: nafsning ovozini tanigan odamni u osonlikcha aldolmaydi.", "link": ""}, {"day": 3, "title": "Tetik ovchisi", "body": "Miya har bir odatni 4 halqali zanjir qilib saqlaydi:\nSIGNAL → ISTAK → AMAL → MUKOFOT\n\nMasalan: zerikdim (signal) → yangilik kerak (istak) → telefonni ochdim (amal) → bir lahza rohat (mukofot).\n\nVazifa:\nBitta yomon odatingizni oling va zanjirini yozing:\n• Qachon boshlanadi? (vaqt, joy, kim bilan)\n• Undan oldin qanday his bo'ladi? (charchoq, zerikish, xafagarchilik)\n• Aslida nimani qidiryapsiz? (dam, e'tibor, tasalli)\n\nSignalni topgan odam zanjirni o'zi xohlagan joyda uza oladi.", "link": ""}, {"day": 4, "title": "Juftlik kuni: ko'zgu", "body": "\"Mo'min mo'minning ko'zgusidir\" (Abu Dovud).\n\nNafs o'z aybini ko'rmaydi, boshqaning aybini esa darrov topadi. Bugun ko'zgudan foydalanamiz.\n\nVazifa:\n1. Juftingizga muloyimlik bilan ayting: \"Menda ko'rgan bitta illatimni ayt, xafa bo'lmayman.\"\n2. Faqat tinglang. Oqlanmang, tushuntirmang, kulib o'tib ketmang.\n3. \"Jazakillahu xoyron\" deng.\n4. Keyin rollarni almashing.\n\nIzohga gap qanday tuyulganini va eshitganingizda nafsingiz nima qilmoqchi bo'lganini yozing.", "link": ""}, {"day": 5, "title": "Telefon ro'zasi", "body": "Telefonning har bir bildirishnomasi miyaga ozgina dopamin beradi. Miya shu \"tez rohat\"ga o'rganib qolgani uchun bir joyda jim o'tirolmay qoladi.\n\nVazifa:\n• Bugun ketma-ket 3 soat telefonga umuman tegmang (masalan, asrdan shomgacha).\n• Telefonni boshqa xonaga qo'ying.\n• Shu vaqtni ota-ona, farzand, kitob yoki zikr bilan to'ldiring.\n\nIzohga yozing: qaysi daqiqada qo'lingiz eng ko'p telefonga talpindi? O'sha paytda nafsingiz sizga nima dedi?", "link": ""}, {"day": 6, "title": "Uch marta \"yo'q\"", "body": "\"Kim Robbining maqomidan qo'rqsa va nafsini havoyi istaklardan qaytarsa, albatta, jannat uning joyidir\" (Nozi'at, 40–41).\n\nKatta g'alabalar kichik \"yo'q\"lardan boshlanadi. Iroda ham mashq qilingan sari kuchayib boradi.\n\nVazifa:\nBugun nafsingizning 3 ta kichik istagiga ataylab \"yo'q\" deng:\n• kerak bo'lmagan shirinlik\n• \"yana 5 daqiqa\" uxlash\n• bekor aylantirilayotgan lenta\n• yoki o'zingiz tanlagan boshqa narsa\n\nHar bir \"yo'q\" dan keyin ichingizda \"Alhamdulillah\" deng. Izohga uchta g'alabangizni yozing.", "link": ""}, {"day": 7, "title": "1-hafta yakuni: asosiy illatim", "body": "\"Ey iymon keltirganlar! Allohdan qo'rqinglar. Har bir jon ertaga uchun nima taqdim qilganiga qarasin\" (Hashr, 18).\n\nHazrati Umar (r.a.) aytganlar: \"Hisob-kitob qilinishingizdan oldin o'zingizni hisob-kitob qiling.\"\n\nVazifa:\n1. 1–6-kun izohlaringizni qayta o'qing.\n2. Eng ko'p takrorlangan va sizni eng ko'p yengayotgan BITTA illatni tanlang.\n3. Unga nom bering (masalan: \"Dangasa\", \"Jahldor\", \"Telefonchi\").\n4. Bu oyning qolgan qismida asosiy jangingiz shu illat bilan bo'ladi.\n\nIzohga illatingiz nomini va nega aynan uni tanlaganingizni yozing.", "link": ""}, {"day": 8, "title": "Til ro'zasi", "body": "\"Kim Allohga va oxirat kuniga iymon keltirsa, yaxshi gapirsin yoki jim tursin\" (Buxoriy, Muslim).\n\nBugun tilingiz ro'za tutadi: g'iybat, shikoyat, masxara, bekor gap yo'q.\n\nVazifa:\n• Bitta qog'ozni yoningizda olib yuring.\n• Tilingiz \"ro'zani buzsa\", qog'ozga chiziq tortib, bir marta istig'for ayting.\n• Gapirishdan oldin o'zingizdan so'rang: \"Bu gap rostmi? Kerakmi? Yaxshimi?\"\n\nKechqurun chiziqlarni sanang va sonini izohga yozing. Bu yerda uyalish yo'q, faqat halollik bor.", "link": ""}, {"day": 9, "title": "Shikoyatsiz kun", "body": "Odam miyasi yomon narsani yaxshi narsadan tezroq payqab, uzoqroq eslab qoladi. Shikoyat shu yomon tomonni yanada kattalashtiradi.\n\nVazifa:\n• 24 soat hech narsadan shikoyat qilmang: ob-havo, charchoq, bolalar, narx-navo, odamlar.\n• Shikoyat qilgingiz kelsa, gapni \"Alhamdulillah, ...\" bilan boshlang va davomini o'zgartiring.\n  Masalan: \"Charchadim\" o'rniga \"Alhamdulillah, bugun ko'p ish qildim.\"\n• Beixtiyor shikoyat qilib qo'ysangiz, xafa bo'lmang, shunchaki qaytadan boshlang.\n\nIzohga yozing: kun oxirida qalbingiz qanday bo'ldi?", "link": ""}, {"day": 10, "title": "G'azab xaritasi", "body": "\"Kuchli odam kurashda yenguvchi emas. Kuchli odam g'azab paytida o'zini tuta oluvchidir\" (Buxoriy, Muslim).\n\nVazifa — bugun g'azabingizni o'rganasiz:\n1. Sizni nima jahlingizni chiqardi? Kim, qayerda, nima sababdan?\n2. G'azab tanangizning qayerida bilindi? Yuzingiz qizardimi, yuragingiz urib ketdimi, qo'lingiz qaltiradimi?\n3. Jahl kelganda sunnatni sinab ko'ring: \"A'uzu billahi minash-shaytonir rojiym\" deng. Tik turgan bo'lsangiz o'tiring, so'ng jim turing.\n\nG'azab to'lqini qisqa: bir necha daqiqa sukut qilsangiz, u pasaya boshlaydi. Izohga xaritangizni yozing.", "link": ""}, {"day": 11, "title": "Ko'z hifzi", "body": "Ko'z qalbning darvozasidir. Ko'rgan narsamiz qalbga havas, hasad yoki norozilik bo'lib tushadi (Nur, 30–31).\n\nVazifa:\n1. Ijtimoiy tarmoqlarda sizda hasad, norozilik yoki \"mening hayotim yomon\" degan fikr uyg'otadigan 3 ta sahifani toping.\n2. Ularni o'chiring yoki ovozini o'chirib qo'ying (mute).\n3. Bugun boshqalarning hayotini ko'rib o'tirish o'rniga 10 daqiqa Qur'on yoki foydali kitob o'qing.\n\nIzohga yozing: sahifalarni o'chirish qiyin bo'ldimi? Nega?", "link": ""}, {"day": 12, "title": "Hasadni duoga aylantirish", "body": "Rasululloh (s.a.v.) aytdilar: musulmon birodari uchun uning yo'qligida duo qilsa, boshida turgan farishta \"Omin, senga ham shunday bo'lsin\" deydi (Muslim).\n\nHasad — nafsning eng yashirin kasalliklaridan biri. Bugun uni \"o'g'irlab\", duoga aylantiramiz.\n\nVazifa:\n• Kimgadir havasingiz yoki hasadingiz kelsa, darhol uning uchun yashirincha duo qiling: \"Allohim, unga bergan ne'matingni ziyoda qil.\"\n• Bu odam kim bo'lsa ham: dugona, qarindosh, blogger...\n• Necha marta duo qilganingizni sanang.\n\nAjablanarlisi shuki, siz unga tilagan har bir yaxshilikni farishta sizga ham tilaydi.", "link": ""}, {"day": 13, "title": "Juftlik kuni: sukut suhbati", "body": "Nafs doim birinchi bo'lishni, gapni bo'lishni, o'zini isbotlashni istaydi. Bugun uni sukut bilan tarbiyalaymiz.\n\nVazifa:\n1. Juftingiz bilan qo'ng'iroqda yoki yuzma-yuz uchrashing.\n2. U 10 daqiqa o'zini nima bezovta qilayotgani haqida gapiradi. Siz faqat tinglaysiz: gapini bo'lmaysiz, maslahat bermaysiz, o'zingiz haqingizda gapirmaysiz.\n3. Oxirida faqat bitta jumla aytasiz: \"Seni eshitdim.\"\n4. Keyin rollarni almashasiz.\n\nIzohga yozing: jim turish qanchalik qiyin bo'ldi?", "link": ""}, {"day": 14, "title": "2-hafta yakuni: jang hisoboti", "body": "Ikki hafta o'tdi. Endi asosiy illatingiz bilan bo'lgan jangni sarhisob qilamiz.\n\nVazifa:\n1. Bu hafta illatingiz sizni taxminan necha marta yengdi? Siz uni necha marta yengdingiz?\n2. O'zingizga 1 dan 10 gacha baho bering.\n3. Eng qiyin lahza qaysi bo'ldi? O'shanda qanday his qildingiz?\n4. Eng katta g'alabangiz qaysi bo'ldi?\n5. Kelasi hafta uchun bitta aniq reja yozing.\n\nEslatma: nafs bilan kurash bir kunda tugamaydi. Yiqilib, yana turish ham g'alabadir.", "link": ""}, {"day": 15, "title": "Yashirin amal", "body": "\"Amallar faqat niyatlarga bog'liqdir\" (Buxoriy, Muslim).\n\nRiyo nafsga \"seni ko'rishsin, maqtashsin\" deb pichirlaydi. Bugun nafsga hech kim ko'rmaydigan amal qildiramiz.\n\nVazifa:\n• Bugun bitta yaxshi amalni shunday qilingki, buni Allohdan boshqa hech kim bilmasin: sadaqa, duo, yordam, nafl namoz...\n• Uni hech kimga aytmang: na oilangizga, na juftingizga.\n• Hatto bu yerdagi izohda ham NIMA qilganingizni yozmang.\n\nIzohga faqat amal paytida va undan keyin qalbingizda nimani his qilganingizni yozing.", "link": ""}, {"day": 16, "title": "Kamtarlik mashqi", "body": "Kibr — nafsning \"men\"i. Uning davosi esa kamtarlikdir.\n\nBugungi 3 ta vazifa:\n1. Kim bilan uchrashsangiz, unga birinchi bo'lib salom bering. Yoshi kichiklarga ham.\n2. Uydagi hech kim qilgisi kelmaydigan ishni o'zingiz, so'ralmasdan bajaring.\n3. Biror xatoingiz bo'lsa, bahona qilmasdan \"Kechirasiz, men xato qildim\" deng.\n\nIzohga yozing: qaysi biri nafsingizga eng og'ir botdi?", "link": ""}, {"day": 17, "title": "Maqtovsiz kun", "body": "Bugun nafsni \"ko'rsatish\"dan ro'za tutdiramiz.\n\nVazifa:\n• O'zingizni, bolangizni, qilgan ishingizni maqtamang.\n• Yutuqlaringiz haqida gapirmang.\n• Status, rasm yoki post qo'ymang.\n• Sizni kimdir maqtasa, ichingizda \"Alhamdulillah, bu Allohdan\" deng.\n\nKun davomida kuzating: nafsingiz kimgadir nimanidir ko'rsatishni yoki aytishni necha marta xohladi? Izohga shu holatlarni yozing.", "link": ""}, {"day": 18, "title": "Yettita narsa", "body": "Dunyo muhabbati qalbni og'irlashtiradi. Ba'zan qalbimiz biz ishlatmaydigan buyumlarga ham bog'lanib qolgan bo'ladi.\n\nVazifa:\n1. Uyingizdan uzoq vaqtdan beri ishlatilmayotgan 7 ta narsani toping: kiyim, idish, kitob, buyum.\n2. Ularni muhtojga sadaqa qiling yoki hadya qiling.\n3. Ichida bittasi siz uchun \"qimmat\", ajralishga qiyin narsa bo'lsin.\n\nIzohga yozing: qaysi buyumdan ajralish eng qiyin bo'ldi va nega? Nafsingiz o'shanda nima dedi?", "link": ""}, {"day": 19, "title": "Ongli dasturxon", "body": "Qorin nafsi ham shoshilishni yaxshi ko'radi. Odam ovqatni ko'pincha tamini ham sezmasdan, telefonga qarab yeydi.\n\nBugun dasturxonda sunnat adablarini qilasiz:\n• \"Bismillah\" bilan boshlang.\n• O'tirib, o'ng qo'l bilan yeng.\n• Ovqat paytida telefonga qaramang.\n• Sekin yeng: har luqmaning ta'mini his qiling va bu ne'matni kim yetkazganini o'ylang (yer, dehqon, onangiz...).\n• \"Alhamdulillah\" bilan tugating.\n\nIzohga yozing: ongli ovqatlanish oddiy ovqatlanishdan nimasi bilan farq qildi?", "link": ""}, {"day": 20, "title": "Juftlik kuni: kechirish", "body": "\"Kechirsinlar va o'tib yuborsinlar. Alloh sizlarni mag'firat qilishini yaxshi ko'rmaysizmi?!\" (Nur, 22).\n\nNafs xafagarchilikni yillab saqlaydi, chunki u \"men haqman\" demoqchi.\n\nVazifa:\n1. Ichingizda xafagarchilik saqlab yurgan bir kishini eslang.\n2. Unga kechirim xati yozing. Xatni yuborish shart emas, bu xat — o'zingiz uchun.\n3. Xat oxirida yozing: \"Allohim, men uni kechirdim, Sen ham meni kechir.\"\n4. Juftingiz bilan gaplashing: kechirishning eng qiyin joyi nima bo'ldi? Xatni o'qib berish shart emas.\n\nIzohga yozing: xatdan keyin yengillik his qildingizmi?", "link": ""}, {"day": 21, "title": "3-hafta yakuni: men o'zgaryapmanmi?", "body": "Uch hafta o'tdi. Endi orqaga qaraymiz.\n\nVazifa:\n1. 1-kun va 7-kun izohlaringizni qayta o'qing.\n2. O'sha paytdagi o'zingiz bilan bugungi o'zingizni solishtiring:\n   • nimalar o'zgardi?\n   • nimalar hali o'zgarmadi?\n3. Asosiy illatingizga yana 1 dan 10 gacha baho bering. 14-kundagi baho bilan solishtiring.\n\nTadqiqotlarga ko'ra, yangi odat o'rnashishi uchun o'rtacha 2 oyga yaqin vaqt kerak. Siz hozir yo'lning o'rtasidasiz, to'xtamang.", "link": ""}, {"day": 22, "title": "O'ttizta ne'mat", "body": "\"Agar shukr qilsangiz, albatta, sizga ziyoda qilurman\" (Ibrohim, 7).\n\nIllatdan tozalangan qalbni yaxshi narsa bilan to'ldirish kerak, aks holda bo'sh joyni nafs yana egallaydi. Birinchi to'ldiruvchi — shukr.\n\nVazifa:\nBugun 30 ta ne'matni sanab yozing. Faqat katta ne'matlar emas, mayda narsalar ham bo'lsin: issiq choy, ko'rayotgan ko'zingiz, kimningdir tabassumi...\n\nYozib bo'lgach, ro'yxatni ovoz chiqarib o'qing va har biriga \"Alhamdulillah\" deng.", "link": ""}, {"day": 23, "title": "Shoshilmagan zikr", "body": "\"Ogoh bo'lingizkim, Allohni zikr qilish bilan qalblar orom topur\" (Ra'd, 28).\n\nNafs zikrni ham shoshiltiradi, \"tezroq tugat\" deydi.\n\nVazifa:\n• Bugun har namozdan keyin tasbehni (33 marta \"Subhanalloh\", 33 marta \"Alhamdulillah\", 34 marta \"Allohu akbar\") shoshilmasdan ayting.\n• Har bir so'zning ma'nosini o'ylab ayting.\n• Juda sekin bo'lsa ham, oxirigacha diqqatingizni saqlashga harakat qiling.\n\nIzohga yozing: qaysi namozdan keyingi zikr eng xotirjam o'tdi? Fikringiz qayerlarga qochib ketdi?", "link": ""}, {"day": 24, "title": "Lazzatlarni buzuvchini eslash", "body": "\"Lazzatlarni buzuvchi — o'limni ko'p eslanglar\" (Termiziy).\n\nO'limni eslash qo'rqitish uchun emas. U nafsning \"hali vaqt ko'p\" degan aldovini buzadi va hayotni qadrlashni o'rgatadi.\n\nVazifa:\nTinch joyda o'tirib, uchta savolga javob yozing:\n1. Agar umrimdan bir oy qolgan bo'lsa, nimani darhol to'xtatgan bo'lardim?\n2. Kimdan kechirim so'ragan, kimga mehrimni aytgan bo'lardim?\n3. Qaysi ishni \"keyinga\" qoldirmagan bo'lardim?\n\nSo'ng shulardan bittasini bugunoq bajaring.", "link": ""}, {"day": 25, "title": "Xizmat kuni", "body": "Nafs faqat o'zini o'ylaydi. Qalb esa boshqalarga xizmat qilganda kengayadi.\n\nVazifa:\nBugun 3 kishiga hech narsa kutmasdan xizmat qiling:\n1. Ota-onangiz yoki qaynota-qaynonangizdan biriga. Masalan, choy damlab bering, oyog'ini uqalang, uzoq suhbatlashing.\n2. Oilangizdan biriga. U sizdan kutmagan yordamni qiling.\n3. Begona yoki uzoq odamga. Qo'shni, kasal tanish yoki yolg'iz insonga.\n\nIzohga yozing: xizmat qilgandan keyin qalbingizda qanday his bo'ldi?", "link": ""}, {"day": 26, "title": "Juftlik kuni: rag'bat xati", "body": "Uch haftadan beri juftingiz bilan bir-biringizning ko'zgusi bo'ldingiz. Bugun ko'zguning go'zal tomonini ko'rsatasiz.\n\nVazifa:\n1. Juftingizga xat yozib yuboring. Unda:\n   • shu oyda unda ko'rgan 3 ta o'zgarishni,\n   • uning eng kuchli fazilatini,\n   • unga bo'lgan duongizni yozing.\n2. Xat samimiy va aniq bo'lsin. \"Sen zo'rsan\" emas, \"o'tgan hafta ... qilganingni ko'rdim\" deb yozing.\n\nIzohga yozing: sizga kelgan xatni o'qiganda nimani his qildingiz?", "link": ""}, {"day": 27, "title": "Sahar g'alabasi", "body": "Nafs uyquni eng ko'p sevadi. Sahar vaqti esa duolar ijobat bo'ladigan, rahmat yog'iladigan vaqtdir.\n\nVazifa:\n1. Bugun (yoki ertaga tongda) bomdoddan 20–30 daqiqa oldin turing.\n2. Tahorat qilib, ikki rakat nafl namoz o'qing.\n3. Kamida 70 marta istig'for ayting.\n4. Shu oydagi kurashingiz uchun Allohdan yordam so'rang.\n\nIzohga yozing: turishda nafsingiz sizga qanday bahonalar aytdi va siz uni qanday yengdingiz?", "link": ""}, {"day": 28, "title": "Yangi odat rejasi", "body": "Illatni shunchaki tashlab bo'lmaydi: uning o'rniga yaxshi odat qo'yish kerak. Aks holda bo'shagan joyni nafs yana egallaydi.\n\n3-kundagi zanjiringizni (signal → istak → amal → mukofot) eslang.\n\nVazifa:\n1. Signal va mukofot qoladi, faqat AMALni almashtirasiz.\n2. Rejangizni \"Agar ..., men ...\" shaklida yozing:\n   \"Agar zerikib, qo'lim telefonga cho'zilsa, men tahorat qilib 2 bet Qur'on o'qiyman.\"\n   \"Agar jahlim chiqsa, men o'tirib 10 marta istig'for aytaman.\"\n3. Shunday 3 ta reja yozing va ularni ko'zingiz tushadigan joyga yopishtiring.\n\nIzohga rejalaringizni yozing.", "link": ""}, {"day": 29, "title": "Bir yildan keyingi o'zimga xat", "body": "Bu oy siz nafsingiz haqida ko'p narsani bildingiz. Endi bu ilmni yo'qotmaslik kerak.\n\nVazifa:\nBir yildan keyin o'qiydigan o'zingizga xat yozing:\n• Bu oy nafsim haqida nimani bildim?\n• Qaysi kun eng qiyin bo'ldi, qaysi kun eng go'zal?\n• Qaysi odatimni nima bo'lsa ham saqlab qolishim kerak?\n• Bir yildan keyin qanday inson bo'lishni xohlayman?\n\nXatni konvertga solib, ustiga bir yildan keyingi sanani yozing va yashirib qo'ying.", "link": ""}, {"day": 30, "title": "Yakuniy muhosaba va ahd", "body": "\"Uni poklagan kishi najot topdi. Uni kirlagan kishi esa nomurod bo'ldi\" (Shams, 9–10).\n\"Ey xotirjam nafs! Robbingga U sendan rozi, sen Undan rozi holda qayt!\" (Fajr, 27–28).\n\nAlhamdulillah, 30 kunlik yo'lni bosib o'tdingiz.\n\nYakuniy vazifa:\n1. Asosiy illatingizga oxirgi marta 1 dan 10 gacha baho bering. 7-, 14- va 21-kundagi baholar bilan solishtiring.\n2. Bu oyda o'zingizda ko'rgan 3 ta o'zgarishni yozing.\n3. Hali ustida ishlash kerak bo'lgan 1 ta narsani yozing.\n4. O'zingizga ahd yozing: \"Men, ..., Alloh roziligi uchun nafsim ustida ishlashni davom ettirishga ahd qilaman.\"\n\nBu izohni ustozingiz alohida o'qiydi.", "link": ""}],
+      completions: [
+        { tg_id: 2, day: 1, note: "Namuna izoh", reply: "Barakalla!", done_at: now },
+        { tg_id: 2, day: 2, note: "", reply: "", done_at: now },
+        { tg_id: 3, day: 1, note: "", reply: "", done_at: now }, { tg_id: 3, day: 2, note: "", reply: "", done_at: now }, { tg_id: 3, day: 3, note: "Izoh", reply: "", done_at: now },
+        { tg_id: 4, day: 1, note: "", reply: "", done_at: now }],
+      muhosaba: [{ tg_id: 2, day: 2, answers: ["Namuna javob", "", "", ""], rating: 3, reply: "", updated_at: now },
+                 { tg_id: 3, day: 3, answers: ["Javob", "Javob", "", ""], rating: 4, reply: "", updated_at: now }],
+      lessons: [{ id: 1, title: "1-dars (namuna)", body: "Dars haqida qisqa izoh", link: "https://t.me/", sort: 1, created_at: now }],
+      views: [{ tg_id: 3, lesson_id: 1 }],
+      nextId: 2
+    };
+  },
+  loadDb() {
+    if (this.db) return;
+    try { this.db = JSON.parse(localStorage.getItem(this.key)); } catch (e) {}
+    if (!this.db) this.db = this.seed();
+  },
+  save() { try { localStorage.setItem(this.key, JSON.stringify(this.db)); } catch (e) {} },
+  reset() { this.db = this.seed(); this.save(); },
+  me() { return this.who === "admin" ? 1 : 2; },
+  rawDay() { return Math.round((new Date(this.today()) - new Date(this.db.settings.start_date)) / 86400000) + 1; },
+  curDay() { return Math.max(0, Math.min(this.db.settings.days_total, this.rawDay())); },
+  fail(c) { throw new Error(c); },
+  state() {
+    const db = this.db, id = this.me(), m = db.members.find(x => x.tg_id === id), cd = this.curDay();
+    const r = { tg_user: { id, first_name: "Namuna" }, me: m ? { tg_id: m.tg_id, full_name: m.full_name, role: m.role, status: m.status } : null,
+      settings: db.settings, current_day: cd, raw_day: this.rawDay() };
+    if (!m || m.status !== "approved") return r;
+    const cnt = (arr, tid) => arr.filter(x => x.tg_id === tid).length;
+    return Object.assign(r, {
+      tasks: db.tasks.filter(t => t.day <= cd).sort((a, b) => a.day - b.day),
+      completions: db.completions.filter(c => c.tg_id === id),
+      muhosaba: db.muhosaba.filter(c => c.tg_id === id),
+      lessons: db.lessons.slice().sort((a, b) => a.sort - b.sort || a.id - b.id),
+      views: db.views.filter(v => v.tg_id === id).map(v => v.lesson_id),
+      board: db.members.filter(x => x.role === "student" && x.status === "approved").map(x => ({
+        name: x.full_name, days_done: cnt(db.completions, x.tg_id), is_me: x.tg_id === id,
+        points: cnt(db.completions, x.tg_id) * PTS.task + cnt(db.muhosaba, x.tg_id) * PTS.muh + cnt(db.views, x.tg_id) * PTS.lesson
+      })).sort((a, b) => b.points - a.points || a.name.localeCompare(b.name))
+    });
+  },
+  adminState() {
+    const db = this.db;
+    if (this.me() !== 1) this.fail("NOT_ADMIN");
+    return JSON.parse(JSON.stringify({ settings: db.settings, current_day: this.curDay(), raw_day: this.rawDay(), members: db.members,
+      tasks: db.tasks.slice().sort((a, b) => a.day - b.day), lessons: db.lessons.slice().sort((a, b) => a.sort - b.sort || a.id - b.id),
+      completions: db.completions, muhosaba: db.muhosaba, views: db.views }));
+  },
+  run(fn, p) {
+    this.loadDb();
+    const db = this.db, id = this.me();
+    const upsert = (arr, match, obj) => { const i = arr.findIndex(match); if (i >= 0) arr[i] = Object.assign(arr[i], obj); else arr.push(obj); };
+    switch (fn) {
+      case "get_state": return JSON.parse(JSON.stringify(this.state()));
+      case "admin_state": return this.adminState();
+      case "register": if (!p.p_name.trim()) this.fail("NO_NAME"); break;
+      case "admin_login": this.fail("BAD_CODE"); break;
+      case "complete_task":
+        if (p.p_day < 1 || p.p_day > this.curDay()) this.fail("DAY_LOCKED");
+        if (!db.tasks.some(t => t.day === p.p_day)) this.fail("NO_TASK");
+        upsert(db.completions, c => c.tg_id === id && c.day === p.p_day, { tg_id: id, day: p.p_day, note: p.p_note, reply: "", done_at: new Date().toISOString() }); break;
+      case "save_muhosaba":
+        if (p.p_day < 1 || p.p_day > this.curDay()) this.fail("DAY_LOCKED");
+        upsert(db.muhosaba, c => c.tg_id === id && c.day === p.p_day, { tg_id: id, day: p.p_day, answers: p.p_answers, rating: p.p_rating, updated_at: new Date().toISOString() }); break;
+      case "mark_lesson": if (!db.views.some(v => v.tg_id === id && v.lesson_id === p.p_lesson)) db.views.push({ tg_id: id, lesson_id: p.p_lesson }); break;
+      case "admin_member": { const m = db.members.find(x => x.tg_id === p.p_tg_id && x.role === "student"); if (m) m.status = p.p_status; break; }
+      case "admin_save_task": if (!p.p_title.trim()) this.fail("NO_TITLE");
+        upsert(db.tasks, t => t.day === p.p_day, { day: p.p_day, title: p.p_title.trim(), body: p.p_body, link: p.p_link.trim() }); break;
+      case "admin_delete_task": db.tasks = db.tasks.filter(t => t.day !== p.p_day); break;
+      case "admin_save_lesson": if (!p.p_title.trim()) this.fail("NO_TITLE");
+        if (p.p_id) upsert(db.lessons, l => l.id === p.p_id, { title: p.p_title.trim(), body: p.p_body, link: p.p_link.trim(), sort: p.p_sort });
+        else db.lessons.push({ id: db.nextId++, title: p.p_title.trim(), body: p.p_body, link: p.p_link.trim(), sort: p.p_sort, created_at: new Date().toISOString() }); break;
+      case "admin_delete_lesson": db.lessons = db.lessons.filter(l => l.id !== p.p_id); db.views = db.views.filter(v => v.lesson_id !== p.p_id); break;
+      case "admin_save_settings": Object.assign(db.settings, { title: p.p_title.trim() || db.settings.title, start_date: p.p_start || db.settings.start_date,
+        days_total: p.p_days || db.settings.days_total, questions: p.p_questions }); break;
+      case "admin_reply": { const arr = p.p_kind === "task" ? db.completions : db.muhosaba; const r = arr.find(x => x.tg_id === p.p_tg_id && x.day === p.p_day); if (r) r.reply = p.p_reply; break; }
+      default: this.fail("UNKNOWN");
+    }
+    this.save();
+    return fn.startsWith("admin_") ? this.adminState() : JSON.parse(JSON.stringify(this.state()));
+  }
+};
+
+/* ---------------- Ishga tushirish ---------------- */
+if (tg) {
+  try { tg.ready(); tg.expand(); tg.setHeaderColor("#FBF6EC"); tg.setBackgroundColor("#FBF6EC"); } catch (e) {}
+}
+if (DEMO) Mock.loadDb();
+if (!DEMO && !tg) render(); else load();
+</script>
+</body>
+</html>
